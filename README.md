@@ -9,7 +9,8 @@
 | **Asignatura** | Lógica de programación |
 | **Docente** | Liliam Aman |
 | **Fecha** | Diciembre de 2026 |
-| **Lenguaje** | Python 3 (solo biblioteca estándar) |
+| **Lenguaje** | Python 3.9.13 (solo biblioteca estándar) |
+| **Editor (IDE)** | Visual Studio Code con la extensión Python de Microsoft |
 
 ## Objetivo del sistema
 
@@ -25,6 +26,15 @@ Desarrollar un juego de consola de **piedra, papel o tijera** contra la computad
 | **Reglas** | Muestra las reglas del juego. |
 | **Marcador con estadísticas** | Muestra victorias, derrotas y empates con su porcentaje, el total de rondas y la racha de victorias seguidas. |
 | **Salida** | Muestra el marcador final y un mensaje de despedida. |
+
+## Entorno de desarrollo
+
+| Herramienta | Uso |
+|---|---|
+| **Python 3.9.13** | Lenguaje del programa. Funciona con Python 3.8 o superior y no necesita instalar paquetes adicionales. |
+| **Visual Studio Code** | Editor de código, con la extensión **Python** de Microsoft y la terminal integrada para ejecutar el programa y las pruebas. |
+| **Git y GitHub** | Control de versiones y publicación del repositorio. |
+| **Raptor** | Diagrama de flujo ejecutable del programa. |
 
 ## Cómo ejecutarlo
 
@@ -57,6 +67,18 @@ piedra-papel-tijera/
 └── docs/
     └── diagramas/          # Flujo, Raptor, casos de uso, arquitectura y secuencia
 ```
+
+## Limitaciones
+
+| Limitación | Detalle |
+|---|---|
+| **Azar pseudoaleatorio** | El módulo `random` usa un algoritmo determinista (Mersenne Twister). Es suficiente para un juego, pero no sirve para usos de seguridad; para eso existe el módulo `secrets`. |
+| **Sin memoria entre sesiones** | El historial y el marcador se guardan en memoria y se pierden al cerrar el programa. |
+| **Solo consola** | No tiene interfaz gráfica; se juega escribiendo en la terminal. |
+| **Un jugador y una ronda por juego** | No hay modo de dos jugadores, juego en red ni partidas «al mejor de N». |
+| **Oponente no adaptativo** | La computadora elige siempre al azar y no aprende de los patrones del jugador: es justa, pero poco desafiante. |
+
+**Mejoras posibles:** interfaz gráfica o versión web/móvil reutilizando las capas de lógica y modelo, guardar el historial en un archivo, y un modo opcional de oponente que aprenda del jugador.
 
 ## Diagramas
 
