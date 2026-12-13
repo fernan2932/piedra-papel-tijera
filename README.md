@@ -1,12 +1,30 @@
 # Piedra, Papel o Tijera
 
-> **Estado: avance inicial (Paso 1).** Ya funcionan las reglas del juego y la jugada aleatoria de la computadora, con un prototipo de una ronda en `main.py`. Falta el menú, el marcador y el controlador (Paso 2).
+**Proyecto integrador:** El impacto de las nuevas tecnologías en la sociedad: desarrollo y proyección de soluciones informáticas
 
-Juego de consola en Python: el jugador elige **piedra, papel o tijera**, la computadora elige al azar y el programa muestra quién ganó. Cada juego es de **una sola ronda**; después se vuelve al menú, que también permite ver las reglas, ver el marcador acumulado o salir.
+| | |
+|---|---|
+| **Integrantes** | Enrique Espinel |
+| **Carrera** | Ingeniería en Software |
+| **Asignatura** | Lógica de programación |
+| **Docente** | Liliam Aman |
+| **Fecha** | Diciembre de 2026 |
+| **Lenguaje** | Python 3 (solo biblioteca estándar) |
 
-## Requisitos
+## Objetivo del sistema
 
-- Python 3.8 o superior (solo usa la biblioteca estándar, no hay que instalar paquetes)
+Desarrollar un juego de consola de **piedra, papel o tijera** contra la computadora que resuelva, de forma **imparcial y verificable**, una tarea cotidiana: elegir al azar o decidir entre dos opciones sin favorecer a nadie. Al mismo tiempo, el proyecto aplica los contenidos de las cuatro unidades de la asignatura: análisis y diseño con diagramas, configuración del entorno y GitHub, estructuras lógicas y repetitivas, y técnicas de programación funcional.
+
+## Descripción de funcionalidades
+
+| Funcionalidad | Descripción |
+|---|---|
+| **Menú principal** | Se repite hasta que el usuario elige salir: 1. Jugar · 2. Ver reglas · 3. Ver marcador · 4. Salir |
+| **Jugar una ronda** | El usuario elige piedra, papel o tijera (por número o por palabra); la computadora elige al azar con probabilidad 1/3; el programa muestra ambas jugadas, explica por qué ganó una de ellas y anuncia el resultado. |
+| **Validación de entradas** | Si el usuario escribe algo no válido, el programa lo avisa y vuelve a preguntar, sin detenerse. |
+| **Reglas** | Muestra las reglas del juego. |
+| **Marcador con estadísticas** | Muestra victorias, derrotas y empates con su porcentaje, el total de rondas y la racha de victorias seguidas. |
+| **Salida** | Muestra el marcador final y un mensaje de despedida. |
 
 ## Cómo ejecutarlo
 
@@ -14,13 +32,13 @@ Juego de consola en Python: el jugador elige **piedra, papel o tijera**, la comp
 python main.py
 ```
 
-Pruebas automáticas (revisan las 9 combinaciones de la matriz de resultados):
+Pruebas automáticas (las 9 combinaciones de la matriz de resultados, el marcador y una simulación de 30 000 rondas):
 
 ```bash
 python -m unittest -v
 ```
 
-## Estructura del proyecto
+## Estructura del proyecto (arquitectura en capas)
 
 ```
 piedra-papel-tijera/
@@ -32,12 +50,12 @@ piedra-papel-tijera/
 │   ├── controlador.py      # Capa 2 · Control: coordina cada ronda
 │   ├── reglas.py           # Capa 3 · Lógica: quién gana (diccionario VENCE_A)
 │   ├── computadora.py      # Capa 3 · Lógica: jugada aleatoria del PC
-│   └── marcador.py         # Capa 3 · Lógica: victorias, derrotas y empates
+│   └── marcador.py         # Capa 3 · Lógica: historial y estadísticas (programación funcional)
 ├── tests/
-│   └── test_reglas.py      # Pruebas de reglas y marcador
+│   ├── test_reglas.py      # Matriz de resultados y marcador
+│   └── test_simulacion.py  # 30 000 rondas: cada resultado ≈ 33 %
 └── docs/
-    ├── Analisis_y_diagramas.pdf
-    └── diagramas/          # Flujo, casos de uso, arquitectura y secuencia
+    └── diagramas/          # Flujo, Raptor, casos de uso, arquitectura y secuencia
 ```
 
 ## Diagramas
@@ -45,18 +63,28 @@ piedra-papel-tijera/
 | Diagrama | Archivo |
 |---|---|
 | Diagrama de flujo | [docs/diagramas/diagrama_flujo.png](docs/diagramas/diagrama_flujo.png) |
+| Diagrama de flujo en Raptor | archivo `.rap` en la carpeta [docs](docs) |
 | Casos de uso | [docs/diagramas/casos_de_uso.png](docs/diagramas/casos_de_uso.png) |
 | Arquitectura en capas | [docs/diagramas/arquitectura.png](docs/diagramas/arquitectura.png) |
 | Secuencia de una ronda | [docs/diagramas/secuencia_jugar_ronda.png](docs/diagramas/secuencia_jugar_ronda.png) |
 
 ![Diagrama de flujo](docs/diagramas/diagrama_flujo.png)
 
-## Relación entre el código y los diagramas
+## Contenidos de la asignatura aplicados
+
+| Unidad | Cómo se aplica en el proyecto |
+|---|---|
+| **1 · Análisis y diseño** | Casos de uso, diagrama de flujo, arquitectura en capas y diagrama de secuencia (`docs/diagramas`). |
+| **2 · Entorno y GitHub** | Python + VS Code + Git; control de versiones en este repositorio; diagrama de flujo en Raptor. |
+| **3 · Estructuras lógicas y repetitivas** | `if / elif / else` en el menú, las reglas y los mensajes; bucles `while` en el menú y en la validación; `for` en las pruebas. |
+| **4 · Programación funcional** | `marcador.py` guarda un historial y calcula los totales con funciones puras, `filter`, `map` y `lambda`. |
+
+## Relación entre el código y los casos de uso
 
 | Caso de uso | Dónde está en el código |
 |---|---|
 | CU01 Jugar ronda | `InterfazConsola.jugar()` y `ControladorJuego.jugar_ronda()` |
-| CU02 Ver marcador | `InterfazConsola.mostrar_marcador()` |
+| CU02 Ver marcador | `InterfazConsola.mostrar_marcador()` y `Marcador.resumen()` |
 | CU03 Consultar reglas | `InterfazConsola.mostrar_reglas()` |
 | CU04 Salir del juego | opción 4 del menú en `InterfazConsola.iniciar()` |
 | CU05 Elegir jugada | `InterfazConsola.pedir_jugada()` |
@@ -64,9 +92,3 @@ piedra-papel-tijera/
 | CU07 Determinar ganador | `MotorReglas.determinar_ganador()` |
 | CU08 Actualizar marcador | `Marcador.registrar()` |
 | CU09 Validar entrada | bucle `while` de `InterfazConsola.pedir_jugada()` |
-
-## Estructuras usadas
-
-- **Condicionales (`if / elif / else`)**: menú principal, decisión del ganador, actualización del marcador.
-- **Bucles (`while`)**: menú que se repite hasta elegir "Salir" y validación que repite la pregunta mientras la jugada no sea válida.
-- **Diccionarios**: reglas (`VENCE_A`) y traducción del texto escrito a una jugada.
